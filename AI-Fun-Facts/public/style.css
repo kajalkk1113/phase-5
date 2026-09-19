@@ -1,0 +1,287 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Poppins", Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 20% 20%, #7c3aed 0, transparent 30%),
+        radial-gradient(circle at 80% 80%, #06b6d4 0, transparent 30%),
+        #09091a;
+}
+
+/* Decorative circles */
+
+body::before {
+    content: "";
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    background: #ec4899;
+    border-radius: 50%;
+
+    filter: blur(90px);
+    opacity: 0.5;
+
+    top: -80px;
+    left: -70px;
+
+    animation: float 6s ease-in-out infinite;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    background: #06b6d4;
+    border-radius: 50%;
+
+    filter: blur(100px);
+    opacity: 0.4;
+
+    bottom: -100px;
+    right: -80px;
+
+    animation: float 7s ease-in-out infinite reverse;
+}
+
+/* Main Card */
+
+#box {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 620px;
+
+    padding: 50px 45px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+
+    animation: cardAppear 0.8s ease;
+}
+
+/* Heading */
+
+#box::before {
+    content: "🤖  AI FUN FACTS";
+
+    display: block;
+
+    font-size: 34px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #a78bfa,
+        #ec4899,
+        #22d3ee
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    margin-bottom: 12px;
+}
+
+/* Subtitle */
+
+#box::after {
+    content: "Ready to discover something amazing? ✨";
+
+    display: block;
+
+    color: #aaa;
+
+    font-size: 15px;
+
+    margin-bottom: 30px;
+}
+
+/* Button */
+
+button {
+    position: relative;
+
+    padding: 16px 38px;
+
+    border: none;
+    border-radius: 50px;
+
+    color: white;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #ec4899
+    );
+
+    box-shadow:
+        0 10px 30px rgba(236, 72, 153, 0.35);
+
+    transition: all 0.3s ease;
+
+    overflow: hidden;
+}
+
+/* Button shine */
+
+button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: 0.6s;
+}
+
+button:hover::before {
+    left: 140%;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.03);
+
+    box-shadow:
+        0 15px 40px rgba(236, 72, 153, 0.55);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Fact Result */
+
+#result {
+    margin-top: 35px;
+
+    min-height: 150px;
+
+    padding: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border-radius: 22px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: #f1f5f9;
+
+    font-size: 19px;
+
+    line-height: 1.7;
+
+    box-shadow:
+        inset 0 0 30px rgba(255,255,255,0.02);
+
+    transition: all 0.4s ease;
+}
+
+/* Result hover */
+
+#result:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(167, 139, 250, 0.5);
+
+    box-shadow:
+        0 10px 35px rgba(124, 58, 237, 0.2);
+}
+
+/* Animations */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(30px);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    #box {
+        padding: 40px 22px;
+    }
+
+    #box::before {
+        font-size: 26px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    #result {
+        font-size: 16px;
+        padding: 22px;
+    }
+}
