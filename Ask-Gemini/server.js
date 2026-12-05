@@ -14,7 +14,6 @@ const ai = new GoogleGenAI({
     apiKey:process.env.GEMINI_API_KEY
 });
 
-
 app.post("/ask",async(req,res)=>{
     try {
         const {question} = req.body
@@ -43,7 +42,6 @@ ${question}` })
     }
 })
 
-app.listen(3000,()=>{
-    console.log("Server running on http://localhost:3000");
-    
-})
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on port ${PORT}`);
+});
