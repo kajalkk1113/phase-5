@@ -1,25 +1,38 @@
+
 import express from "express";
 import dotenv from "dotenv";
+import cors from "cors";
 import { GoogleGenAI } from "@google/genai";
 
 dotenv.config();
 
 const app = express();
 
+// Middleware
+app.use(express.json({ limit: "10kb" }));
+
+app.use(cors({
+    origin: "https://kajalkk1113.github.io"
+}));
+
+app.use(express.static("public"));
+
+// Gemini API
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY
 });
 
-app.use(express.json());
-app.use(express.static("public"));
+// Home route
+app.get("/", (req, res) => {
+    res.send("AI Daily Journal API is running!");
+});
 
+// Journal Prompt
 app.post("/journal-prompt", async (req, res) => {
     try {
         const { mood } = req.body;
 
-        console.log("Mood:", mood);
-
-        if (!mood) {
+        if (!mood || !mood.trim()) {
             return res.status(400).json({
                 error: "Mood is required"
             });
@@ -30,23 +43,23 @@ app.post("/journal-prompt", async (req, res) => {
             contents: `Write a short, encouraging journal prompt for someone feeling ${mood}.`
         });
 
-        const prompt = response.text;
-
         res.json({
             mood: mood,
-            prompt: prompt
+            prompt: response.text
         });
 
     } catch (error) {
-        console.log("Gemini Error:", error);
+        console.error("Gemini Error:", error.message);
 
         res.status(500).json({
-            error: "Something went wrong",
-            message: error.message
+            error: "Something went wrong"
         });
     }
 });
 
-app.listen(3000, () => {
-    console.log("Server started on http://localhost:3000");
+// Render PORT
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`AI Daily Journal running on port ${PORT}`);
 });
