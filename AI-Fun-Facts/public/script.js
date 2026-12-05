@@ -3,7 +3,7 @@ const result = document.getElementById("result")
 async function generateFacts(){
     result.innerText = "Generating..."
     try {
-        const response =await fetch("/fun-fact",{
+        const response =await fetch("https://fun-fact-api-kcoa.onrender.com/fun-fact",{
             method:"POST",
         })
 

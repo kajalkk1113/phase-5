@@ -1,18 +1,22 @@
-async function getHelp(type) {
-    const result = document.getElementById('result')
 
-    result.innerText = "Thinking..."
+const API_URL = "https://ai-helper-bot-pqrs.onrender.com";
+
+async function getHelp(type) {
+    const result = document.getElementById("result");
+    result.innerText = "Thinking...";
 
     try {
-        const response = await fetch(`${type}`)
-        const data =await response.json()
+        const response = await fetch(`${API_URL}/${type}`);
+        const data = await response.json();
 
-        if(data.error){
-            throw new Error(data.error);
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong");
         }
-        result.textContent = data.content
+
+        result.textContent = data.content;
+
     } catch (error) {
-        console.log(error.message);
-        result.innerText = "something went wrong";
+        console.log(error);
+        result.innerText = "Something went wrong. Please try again.";
     }
 }

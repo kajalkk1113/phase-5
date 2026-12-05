@@ -9,7 +9,7 @@ async function getJournalPrompt() {
             result.innerText = "Generating prompt..."
 
             try {
-                const response = await fetch("/journal-prompt", {
+                const response = await fetch("https://ai-journal-api-79ai.onrender.com/journal-prompt", {
                     method: "POST",
                 headers:{
                     "Content-Type":"application/json"
