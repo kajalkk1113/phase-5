@@ -10,7 +10,7 @@ async function askGemini() {
     answer.innerText = "Thinking..."
 
     try {
-        const response = await fetch("/ask",{
+        const response = await fetch("https://ask-ai-api-w7e2.onrender.com/ask",{
             method:"POST",
             headers:{
                 "Content-Type":"application/json"
